@@ -18,7 +18,8 @@ When the simulation run a single steps, it account for a variety of things, but 
 
 
 # Simulation setup
-
+` `  
+` `  
 ## Creating a basic wrapper
 
 The basic requirements look like so :
@@ -48,6 +49,8 @@ public class MyORCASimulation : MonoBehaviour{
 
 ```
 
+` `  
+` `  
 ## Instantiate & setup the simulation solver
 
 Next, we'll instantiate & setup a new solver. We only need to do this once, so we'll use `Awake`.
@@ -72,8 +75,10 @@ void Awake(){
 }
 ```
 
-Note that each container will be kept updated within the simulation as you update their content. For example, no need to do `m_orca.agent = m_agents` each time you made changes to the agents list.  *Additionally, if you are updating the simulation asynchronously, the changes will only be reflected on the next Schedule of the simulation, as data is 'locked' in place for the time of the simulation.*
+Note that each container will be kept updated within the simulation as you update their content. For example, no need to do `m_orca.agent = m_agents` each time you made changes to the agents list.  *Additionally, if you are updating the simulation asynchronously, the changes will only be reflected on the next Schedule of the simulation, as data is 'locked' in place for the time of the simulation.*  
 
+` `  
+` `  
 ## Add agents to the simulation
 
 Now let's add an agent to the simulation.  
@@ -95,8 +100,10 @@ myFirstAgent.prefVelocity = new float3(1f,1f,0f);
 myFirstAgent.maxSpeed = 1f; //1f = max 1 unit per second.
 ```
 
-We now have the most basic agent.
+We now have the most basic agent.  
 
+` `  
+` `  
 ## Update the solver
 
 Finally, we want to update our simulation!  
@@ -143,8 +150,10 @@ void Update(){
     m_orca.Schedule(Time.deltaTime);
 
 }
-```
+```  
 
+` `  
+` `  
 ## Reading back the simulation's result
 
 So, that's all fun and games, we now have a running simulation with a single agent. But how do you get back the actual simulation result to make something out of it ?  
@@ -163,8 +172,84 @@ myFirstAgent.position;
 ```
 
 If you do nothing from there, and keep the simulation running, the agents will always be up to date.  
-You can edit their prefVelocity, radiuses etc as you see fit, whenever you see fit, it will be accounted for at the end of the next update.
+You can edit their prefVelocity, radiuses etc as you see fit, whenever you see fit, it will be accounted for at the end of the next update.  
 
+` `  
+` `  
 ## Result
-The final ORCABundle class :
-> *Additional methods added to implement IDisposable*
+The final class, with added IDisposable implementation :
+
+```CSharp
+
+using UnityEngine;
+using Unity.Mathematics; // ORCA uses the unity.mathematic package
+using Nebukam.ORCA; // Import the ORCA package
+
+public class MyORCASimulation : MonoBehaviour, System.IDisposable
+{
+
+    protected AgentGroup<Agent> m_agents = new AgentGroup<Agent>();
+    protected ObstacleGroup m_staticObstacles = new ObstacleGroup();
+    protected ObstacleGroup m_dynamicObstacles = new ObstacleGroup();
+    protected RaycastGroup m_raycasts = new RaycastGroup();
+
+    protected ORCA m_orca;
+
+    protected Agent m_myFirstAgent;
+
+    void Awake(){
+
+        m_orca = new Nebukam.ORCA.ORCA();
+        m_orca.plane = AxisPair.XY; 
+
+        m_orca.agents = m_agents;
+        m_orca.staticObstacles = m_staticObstacles;
+        m_orca.dynamicObstacles = m_dynamicObstacles;
+        m_orca.raycasts = m_raycasts;
+
+
+        m_myFirstAgent = m_agents.Add(new float3(0f,0f,0f)) as Agent;
+
+        m_myFirstAgent.radius = 1f;
+        m_myFirstAgent.prefVelocity = new float3(1f,1f,0f);
+        m_myFirstAgent.maxSpeed = 1f;
+
+    }
+
+    void Update(){
+    
+        m_orca.Run(Time.deltaTime);
+
+        // Simulation result
+        float3 agentVelocity = m_myFirstAgent.velocity;
+        float3 agentPosition = m_myFirstAgent.position;
+
+    }
+
+    #region System.IDisposable
+
+    protected virtual void Dispose(bool disposing)
+    {
+        if (!disposing) { return; }
+
+        m_orca.DisposeAll();
+        m_agents.Clear(true);
+        m_staticObstacles.Clear(true);
+        m_dynamicObstacles.Clear(true);
+        m_raycasts.Clear(true);
+
+    }
+
+    public void Dispose()
+    {
+        Dispose(true);
+        System.GC.SuppressFinalize(this);
+    }
+
+    #endregion
+
+}
+
+```
+
+Unity might complain about some unmanaged resources not being disposed correctly -- this is because `Dispose` is not called on the MonoBehaviour, effectively cleanup the simulation resources.  
