@@ -20,8 +20,6 @@ When the simulation run a single steps, it account for a variety of things, but 
 # Simulation setup
 
 </br>
-</br>
-</br>
 
 ## Creating a basic wrapper
 
