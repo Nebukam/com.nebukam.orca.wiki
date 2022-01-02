@@ -1,0 +1,1 @@
+*This package is part of **N:Toolkit**, a collection of packages for Unity3D || developed by Timothé Lapetite || Released under MIT*
