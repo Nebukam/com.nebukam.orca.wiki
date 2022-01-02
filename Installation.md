@@ -1,5 +1,3 @@
-# Installation
-
 ## Git Dependency Resolver For Unity
 Unity's package manager does not support custom git dependencies, on which the N:Toolkit is heavily relying on. Make sure to first install the [Git Dependency Resolver For Unity](https://github.com/mob-sakai/GitDependencyResolverForUnity) before any other packages.
 
