@@ -18,8 +18,9 @@ When the simulation run a single steps, it account for a variety of things, but 
 
 
 # Simulation setup
-` `  
-` `  
+
+</br>
+
 ## Creating a basic wrapper
 
 The basic requirements look like so :
@@ -49,8 +50,8 @@ public class MyORCASimulation : MonoBehaviour{
 
 ```
 
-` `  
-` `  
+</br>
+
 ## Instantiate & setup the simulation solver
 
 Next, we'll instantiate & setup a new solver. We only need to do this once, so we'll use `Awake`.
@@ -77,8 +78,8 @@ void Awake(){
 
 Note that each container will be kept updated within the simulation as you update their content. For example, no need to do `m_orca.agent = m_agents` each time you made changes to the agents list.  *Additionally, if you are updating the simulation asynchronously, the changes will only be reflected on the next Schedule of the simulation, as data is 'locked' in place for the time of the simulation.*  
 
-` `  
-` `  
+</br>
+
 ## Add agents to the simulation
 
 Now let's add an agent to the simulation.  
@@ -102,8 +103,8 @@ myFirstAgent.maxSpeed = 1f; //1f = max 1 unit per second.
 
 We now have the most basic agent.  
 
-` `  
-` `  
+</br>
+
 ## Update the solver
 
 Finally, we want to update our simulation!  
@@ -151,9 +152,8 @@ void Update(){
 
 }
 ```  
+</br>
 
-` `  
-` `  
 ## Reading back the simulation's result
 
 So, that's all fun and games, we now have a running simulation with a single agent. But how do you get back the actual simulation result to make something out of it ?  
@@ -174,8 +174,8 @@ myFirstAgent.position;
 If you do nothing from there, and keep the simulation running, the agents will always be up to date.  
 You can edit their prefVelocity, radiuses etc as you see fit, whenever you see fit, it will be accounted for at the end of the next update.  
 
-` `  
-` `  
+</br>
+
 ## Result
 The final class, with added IDisposable implementation :
 
