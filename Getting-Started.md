@@ -50,7 +50,7 @@ public class MyORCASimulation : MonoBehaviour{
 
 ## Instantiate & setup the simulation solver
 
-Next, we'll instantiate & setup a new solved. We only need to do this once, so we'll use `Awake`.
+Next, we'll instantiate & setup a new solver. We only need to do this once, so we'll use `Awake`.
 
 ```CSharp
 void Awake(){
@@ -100,7 +100,7 @@ We now have the most basic agent.
 ## Update the solver
 
 Finally, we want to update our simulation!  
-Since ORCA run on Unity's job system, you can execute the simulation synchronously, or asynchronously. Each method has its own pros & cons.
+Since ORCA run on Unity's job system, you can execute the simulation synchronously, or asynchronously. Each method has its own pros & cons; we'll implement both in the `Update` method.
 
 ### Synchronous Update
 This is the most straightforward approach, but also the most CPU-intensive approach.  
@@ -108,7 +108,16 @@ This is the most straightforward approach, but also the most CPU-intensive appro
 **Con** : defeat the purpose of multi-threading (but still runs on multiple threads), can be super expensive depending on the complexity of the simulation.
 
 ```CSharp
-// Synchronous method
+// Synchronous way
+void Update(){
+    
+    // Force execution of the simulation, using Time.deltaTime as a timestep
+    m_orca.Run(Time.deltaTime);
+
+    // That's it, sim is up to date from there \o/
+    // Use results...
+
+}
 ```
 
 ### Asynchronous Update
@@ -117,8 +126,44 @@ This is less straightforward, but much more efficient.
 **Con** : The results of the simulation are offset by at least an `Update`, depending on the complexity of your setup.
 
 ```CSharp
-// Asynchronous method
+// Asynchronous way
+void Update(){
+
+    // Check if the simulation is complete yet, and wraps it up if it is
+    if(m_orca.TryComplete()){
+
+        // That's it, sim is up to date from there
+        // Use results...
+
+    }
+
+    // Schedule the simulation on the job system
+    // If the simulation is already running, the delta time will be added up
+    // so the simulation stays up-to-date with the current time.
+    m_orca.Schedule(Time.deltaTime);
+
+}
 ```
+
+## Reading back the simulation's result
+
+So, that's all fun and games, we now have a running simulation with a single agent. But how do you get back the actual simulation result to make something out of it ?  
+Remember our agent from earlier, `myFirstAgent`? It's the data holder. It's been updated by the simulation.
+
+You can fetch the following from it :
+```CSharp
+
+// This the agent' velocity withing the simulation.
+// That velocity guarantees it doesn't hit an obstacle or another agent.
+myFirstAgent.velocity;
+
+// That's the agent' position, updated according to its computed velocity.
+myFirstAgent.position;
+
+```
+
+If you do nothing from there, and keep the simulation running, the agents will always be up to date.  
+You can edit their prefVelocity, radiuses etc as you see fit, whenever you see fit, it will be accounted for at the end of the next update.
 
 ## Result
 The final ORCABundle class :

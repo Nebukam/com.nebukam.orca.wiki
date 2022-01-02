@@ -3,7 +3,7 @@
 Welcome to the N:ORCA Wiki!  
 This wiki is a work-in-progress documentation for the com.nebukam.orca package.
 
-## [What's ORCA ?](What-is-ORCA)
+## [What is ORCA ?](What-is-ORCA)
 A quick rundown of what to expect of this package.
 
 ## [Installation](Installation)
@@ -13,12 +13,13 @@ Make sure to follow instructions otherwise critical dependencies may not be inst
 ## [Getting Started](Getting-Started)
 A quick rundown of what to do to get your first ORCA simulation running in Unity
 
-### Main ORCA ingredients
+---
+## Main ORCA ingredients
 The following pages cover the main actors of an ORCA simulation.
 
-## [Agents](Agent)
+### [Agents](Agent)
 Agents are at the core of the simulation
-## [Obstacles](Obstacle)
+### [Obstacles](Obstacle)
 Obstacles allow you to add navigation constraints
-## [Raycasts](Raycast)
+### [Raycasts](Raycast)
 Raycast against agents and obstacles in your simulation
