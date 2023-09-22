@@ -17,8 +17,6 @@ A quick rundown of what to do to get your first ORCA simulation running in Unity
 ## Main ORCA ingredients
 The following pages cover the main actors of an ORCA simulation.
 
-### [Simulation](Simulation)
-Anatomy of a simulation object
 ### [Agents](Agent)
 Agents are at the core of the simulation
 ### [Obstacles](Obstacle)
