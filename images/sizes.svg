@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-labelledby="t d">
+<title id="t">What the sizes of agents and obstacles mean</title>
+<desc id="d">Left, seen from above: two agents stay apart by the sum of their radii, and an agent stays away from a wall by its radiusObst plus the thickness of the wall. Right, seen from the side: height goes up from the position of the agent, and whatever doesn't overlap vertically is ignored.</desc>
+<style>
+:root{--surface:#ffffff;--ink:#191919;--ink2:#666666;--line:#c2c2c2;--grid:#e7e7e7;--border:#dddddd;--blue:#257de0;--orange:#f47230;--aqua:#00b894;--solid:#efefef}
+@media (prefers-color-scheme:dark){:root{--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#5a5a5a;--grid:#303030;--border:#303030;--blue:#338ced;--orange:#e76624;--aqua:#00a888;--solid:#2c2c2c}}
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:14px;fill:var(--ink)}
+.title{font-size:15px;font-weight:600}
+.note{font-size:13px;fill:var(--ink2)}
+.code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;font-size:13px}
+.num{font-size:12px;font-weight:600;fill:var(--surface)}
+.wall{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.dir{fill:var(--ink)}
+.pt{fill:var(--ink)}
+.agent{fill:var(--blue)}
+.other{fill:var(--orange)}
+.ring{fill:none;stroke:var(--blue);stroke-width:2}
+.path{fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.path2{fill:none;stroke:var(--orange);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.head{fill:var(--blue)}
+.head2{fill:var(--orange)}
+.dash{stroke-dasharray:6 4}
+.measure{fill:none;stroke:var(--ink2);stroke-width:1.2}
+.mhead{fill:var(--ink2)}
+.axis{fill:none;stroke:var(--line);stroke-width:1}
+.grid{fill:none;stroke:var(--grid);stroke-width:1}
+.body{fill:var(--solid);stroke:none}
+</style>
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--line)" stroke-width="2"/></pattern></defs>
+<rect x="0.5" y="0.5" width="759" height="329" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+<text x="24" y="34" class="title">Seen from above</text>
+<text x="414" y="34" class="title">Seen from the side</text>
+<line x1="392" y1="20" x2="392" y2="310" class="grid"/>
+<circle cx="92" cy="168" r="44" class="other" opacity="0.22"/>
+<circle cx="92" cy="168" r="44" class="path2"/>
+<circle cx="92" cy="168" r="3.5" class="other"/>
+<circle cx="180" cy="168" r="44" class="agent" opacity="0.22"/>
+<circle cx="180" cy="168" r="44" class="ring"/>
+<circle cx="180" cy="168" r="58" class="ring dash"/>
+<circle cx="180" cy="168" r="3.5" class="agent"/>
+<rect x="238" y="78" width="20" height="196" fill="url(#hatch)"/>
+<line x1="258" y1="78" x2="258" y2="274" class="wall"/>
+<line x1="97" y1="168" x2="136" y2="168" class="measure"/>
+<path d="M136 168L129 171.5L129 164.5Z" class="mhead"/>
+<path d="M97 168L104 164.5L104 171.5Z" class="mhead"/>
+<line x1="136" y1="168" x2="175" y2="168" class="measure"/>
+<path d="M175 168L168 171.5L168 164.5Z" class="mhead"/>
+<path d="M136 168L143 164.5L143 171.5Z" class="mhead"/>
+<text x="136" y="96" class="code" text-anchor="middle">radius + radius</text>
+<line x1="136" y1="102" x2="116.2" y2="163" class="measure"/>
+<line x1="136" y1="102" x2="155.8" y2="163" class="measure"/>
+<line x1="185" y1="168" x2="238" y2="168" class="measure"/>
+<path d="M238 168L231 171.5L231 164.5Z" class="mhead"/>
+<path d="M185 168L192 164.5L192 171.5Z" class="mhead"/>
+<text x="200" y="260" class="code" text-anchor="middle">radiusObst</text>
+<line x1="200" y1="247" x2="211.9" y2="173" class="measure"/>
+<line x1="238" y1="92" x2="258" y2="92" class="measure"/>
+<path d="M258 92L252 95L252 89Z" class="mhead"/>
+<path d="M238 92L244 89L244 95Z" class="mhead"/>
+<text x="248" y="70" class="code" text-anchor="middle">thickness</text>
+<text x="268" y="172" class="note">obstacle</text>
+<text x="24" y="312" class="note">Dashed: what obstacles see of the blue agent</text>
+<line x1="414" y1="262" x2="736" y2="262" class="wall"/>
+<rect x="448" y="166" width="44" height="96" rx="8" class="agent" opacity="0.22"/>
+<rect x="448" y="166" width="44" height="96" rx="8" class="ring"/>
+<circle cx="470" cy="262" r="4.5" class="agent"/>
+<line x1="436" y1="261" x2="436" y2="166" class="measure"/>
+<path d="M436 166L439.5 173L432.5 173Z" class="mhead"/>
+<path d="M436 261L432.5 254L439.5 254Z" class="mhead"/>
+<text x="428" y="154" class="code">height</text>
+<text x="470" y="284" class="code" text-anchor="middle">position</text>
+<rect x="538" y="150" width="148" height="9" class="body"/>
+<line x1="538" y1="150" x2="686" y2="150" class="wall"/>
+<rect x="590" y="76" width="44" height="74" rx="8" class="other" opacity="0.22"/>
+<rect x="590" y="76" width="44" height="74" rx="8" class="path2"/>
+<circle cx="612" cy="150" r="4.5" class="other"/>
+<text x="644" y="108" class="note">ignored</text>
+<text x="644" y="125" class="note">by blue</text>
+<rect x="642" y="210" width="52" height="52" class="body"/>
+<rect x="642" y="210" width="52" height="52" fill="url(#hatch)"/>
+<rect x="642" y="210" width="52" height="52" class="wall"/>
+<line x1="708" y1="261" x2="708" y2="210" class="measure"/>
+<path d="M708 210L711.5 217L704.5 217Z" class="mhead"/>
+<path d="M708 261L704.5 254L711.5 254Z" class="mhead"/>
+<text x="690" y="200" class="code">height</text>
+<text x="668" y="284" class="code" text-anchor="middle">baseline</text>
+<text x="414" y="312" class="note">Blue avoids the low obstacle, not the agent above</text>
+</svg>
