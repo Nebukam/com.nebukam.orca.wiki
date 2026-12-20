@@ -40,7 +40,7 @@ simulation.SetPosition(agent, position);
 #### `prefVelocity`
 `GetPrefVelocity`, `SetPrefVelocity`  
 The preferred velocity of the agent, in units per second. This is the 'ideal,' desired velocity, the one it would have if it was alone.
-> It's kept until you change it: an agent doesn't stop by itself once it has reached its goal. New agents don't have any, and stay where they are.
+> It's kept until you change it: an agent doesn't stop by itself once it has reached its goal. New agents don't have any: they stay where they are, and only move to make way for others.
 
 #### `velocity`
 `GetVelocity`, `SetVelocity`  
@@ -113,7 +113,7 @@ The maximum number of neighbors this agent accounts for, closest first.
 
 #### `neighborDist`
 *Default: 20*  
-The maximum distance at which this agent considers avoiding other agents.  
+How far this agent looks for others to avoid, starting from its edge: the ones it considers have their center within `radius + neighborDist` of its own.  
 **How to choose** : `2 * speed * timeHorizon`. That's the distance between two agents who run into each other that many seconds later, so there is no point in looking further. In a packed crowd it hardly matters, `maxNeighbors` is reached way before.
 
 ### When it reacts
@@ -210,7 +210,7 @@ Either they aren't at the same [height](#height), or one of the [flags](#flags) 
 You'll need quite a lot of agents before you have to care. When you do, this is what makes a step longer:
 - The number of agents, obviously.
 - `maxNeighbors`. At 30 rather than 10, steps are 1.5 to 2 times longer.
-- `maxSpeed * timeHorizonObst`, if there are lots of obstacles. That's how far agents look for them, and the default values make it 24 units.
+- `maxSpeed * timeHorizonObst`, if there are lots of obstacles. That's how far agents look for them past their `radiusObst`, and the default values make it 24 units.
 - `neighborDist`, in sparse crowds.
 
 If it's *your* code that takes too long, it's time to [do it from jobs](Using-Jobs).

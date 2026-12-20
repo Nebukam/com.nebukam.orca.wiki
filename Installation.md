@@ -35,7 +35,7 @@ If you'd rather choose which version you get, add a `#` followed by one of the [
 
 > If you use [N:Beacon.ORCA](https://github.com/Nebukam/com.nebukam.beacon-orca), stay on version 1: that's the one it was made for.
 
-> Agents avoid each other exactly the way they did. They're better behaved around obstacles, as [a few issues](https://github.com/Nebukam/com.nebukam.orca/blob/main/CHANGELOG.md) were fixed there.
+> Agents avoid each other the way they did, apart from a few cases that used to go wrong, such as two of them at the exact same position. They're better behaved around obstacles, as [a few issues](https://github.com/Nebukam/com.nebukam.orca/blob/main/CHANGELOG.md) were fixed there.
 
 ## Staying on version 1
 Version 1 is still there, on the [archive/v1](https://github.com/Nebukam/com.nebukam.orca/tree/archive/v1) branch. To make sure that's what you get, add `#1.1.9` at the end of the url:
